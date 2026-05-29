@@ -1,0 +1,71 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-buildkite"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Buildkite builds subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-buildkite"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "buildkite.build/list",
+  "buildkite.build/get",
+  "buildkite.build/schema",
+  "buildkite.build/create",
+  "buildkite.build/update",
+  "buildkite.build/status",
+  "health/check",
+]
+subject_kinds = ["buildkite.build"]
+
+[[env]]
+key = "BUILDKITE_TOKEN"
+description = "Buildkite REST API token with read_builds and optional write_builds scope."
+required = true
+sensitive = true
+
+[[env]]
+key = "BUILDKITE_ORG"
+description = "Buildkite organization slug."
+required = true
+
+[[env]]
+key = "BUILDKITE_PIPELINE"
+description = "Buildkite pipeline slug."
+required = true
+
+[[env]]
+key = "BUILDKITE_BASE_URL"
+description = "Optional Buildkite API v2 base URL. Defaults to https://api.buildkite.com/v2."
+required = false
+
+[[env]]
+key = "BUILDKITE_WEB_URL"
+description = "Optional Buildkite web base URL used when API responses omit web_url."
+required = false
+
+[[env]]
+key = "BUILDKITE_BRANCH"
+description = "Optional branch filter for list calls and default branch for create calls."
+required = false
+
+[[env]]
+key = "BUILDKITE_DEFAULT_COMMIT"
+description = "Optional default commit for create calls. Defaults to HEAD."
+required = false
+
+[[env]]
+key = "BUILDKITE_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
